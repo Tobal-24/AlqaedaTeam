@@ -20,10 +20,22 @@ class RemoteViewModel : ViewModel() {
     private val _syncSuccess = MutableLiveData<Boolean>()
     val syncSuccess: LiveData<Boolean> get() = _syncSuccess
 
-    fun registerUserInXano(rut: String, nombre: String, email: String, pass: String) {
+    fun registerUserInXano(
+        rut: String,
+        nombre: String,
+        email: String,
+        pass: String,
+        lineaPrincipal: String = "Investigación"
+    ) {
         viewModelScope.launch {
             try {
-                val newUser = XanoUser(rut = rut, nombre = nombre, email = email, password = pass)
+                val newUser = XanoUser(
+                    rut = rut,
+                    nombre = nombre,
+                    email = email,
+                    password = pass,
+                    lineaPrincipal = lineaPrincipal.ifBlank { "Investigación" }
+                )
                 val response = RetrofitClient.apiService.registerUser(newUser)
                 _syncSuccess.value = response.isSuccessful
             } catch (e: Exception) {
@@ -32,10 +44,24 @@ class RemoteViewModel : ViewModel() {
         }
     }
 
-    fun sendAttendanceToXano(rut: String, time: String, type: String) {
+    fun sendAttendanceToXano(
+        rut: String,
+        time: String,
+        type: String,
+        lineaAccion: String = "Investigación",
+        proyectoActividad: String = "Actividad General CENAMAD",
+        bitacoraNota: String = ""
+    ) {
         viewModelScope.launch {
             try {
-                val record = XanoAttendance(userRut = rut, formattedTime = time, type = type)
+                val record = XanoAttendance(
+                    userRut = rut,
+                    formattedTime = time,
+                    type = type,
+                    lineaAccion = lineaAccion.ifBlank { "Investigación" },
+                    proyectoActividad = proyectoActividad.ifBlank { "Actividad General CENAMAD" },
+                    bitacoraNota = bitacoraNota.trim()
+                )
                 val response = RetrofitClient.apiService.createAttendance(record)
                 _syncSuccess.value = response.isSuccessful
             } catch (e: Exception) {
@@ -63,7 +89,7 @@ class RemoteViewModel : ViewModel() {
                 val url = "https://api.open-meteo.com/v1/forecast?latitude=-33.49&longitude=-70.61&current_weather=true"
                 val response = RetrofitClient.apiService.getExternalWeather(url)
                 if (response.isSuccessful) {
-                    _weatherStatus.value = "Clima en planta sincronizado correctamente"
+                    _weatherStatus.value = "Condiciones ambientales Campus CENAMAD sincronizadas"
                 }
             } catch (e: Exception) {
                 _weatherStatus.value = "Clima no disponible sin conexión"
