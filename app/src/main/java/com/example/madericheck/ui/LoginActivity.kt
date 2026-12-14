@@ -39,7 +39,7 @@ class LoginActivity : AppCompatActivity() {
             val passInput = etPassword.text.toString().trim()
 
             if (rutInput.isEmpty()) {
-                etUser.error = "Ingrese su RUT o Usuario"
+                etUser.error = "Ingrese su RUT o ID de colaborador CENAMAD"
                 return@setOnClickListener
             }
             if (passInput.isEmpty()) {
@@ -50,7 +50,7 @@ class LoginActivity : AppCompatActivity() {
             val isValid = repository.validateCredentials(rutInput, passInput)
 
             if (isValid) {
-                Toast.makeText(this, "¡Inicio de sesión exitoso!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Bienvenido a CENAMAD Ops", Toast.LENGTH_SHORT).show()
                 val intent = Intent(this, DashboardActivity::class.java)
                 startActivity(intent)
                 overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
@@ -58,7 +58,7 @@ class LoginActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(
                     this,
-                    "RUT o contraseña incorrectos. Si no tiene cuenta, regístrese primero.",
+                    "Credenciales incorrectas. Si aún no tiene acceso, regístrese primero.",
                     Toast.LENGTH_LONG
                 ).show()
                 etPassword.error = "Credenciales no válidas"
@@ -66,7 +66,11 @@ class LoginActivity : AppCompatActivity() {
         }
 
         tvForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Contacte al administrador de la planta", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Contacte a la coordinación técnica de CENAMAD",
+                Toast.LENGTH_LONG
+            ).show()
         }
 
         tvRegister?.setOnClickListener {
