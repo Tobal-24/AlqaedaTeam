@@ -20,21 +20,37 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> get() = _error
 
-    fun registerAttendance(employeeId: String, type: String) {
+    fun registerAttendance(
+        employeeId: String,
+        type: String,
+        lineaAccion: String = "Investigación",
+        proyectoActividad: String = "Actividad General CENAMAD",
+        bitacoraNota: String = ""
+    ) {
         if (employeeId.isBlank()) {
-            _error.value = "Debe ingresar RUT / ID de empleado"
+            _error.value = "Debe ingresar RUT / ID de colaborador CENAMAD"
             return
         }
 
+        val ejeFinal = lineaAccion.ifBlank { "Investigación" }
+        val proyectoFinal = proyectoActividad.ifBlank { "Actividad General CENAMAD" }
         val timestamp = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
+
         val record = AttendanceRecord(
             employeeId = employeeId,
             type = type,
-            timestamp = timestamp
+            timestamp = timestamp,
+            lineaAccion = ejeFinal,
+            proyectoActividad = proyectoFinal,
+            bitacoraNota = bitacoraNota.trim()
         )
 
         repository.saveAttendanceRecord(record)
 
-        _message.value = "Marcaje de $type registrado correctamente"
+        _message.value = "Marcaje de $type registrado ($ejeFinal)"
+    }
+
+    fun getMetricsByEje(): Map<String, Int> {
+        return repository.getRecordsCountByEje()
     }
 }
