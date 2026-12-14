@@ -15,6 +15,8 @@ class HistoryActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
 
+        overridePendingTransition(R.anim.slide_in_right, R.anim.fade_in)
+
         val rvHistory = findViewById<RecyclerView>(R.id.rvHistory)
         val tvEmptyHistory = findViewById<TextView>(R.id.tvEmptyHistory)
 
@@ -22,6 +24,7 @@ class HistoryActivity : AppCompatActivity() {
         val records = repository.getAttendanceRecords()
 
         if (records.isEmpty()) {
+            tvEmptyHistory.text = "Aún no existen registros de trazabilidad en CENAMAD Ops"
             tvEmptyHistory.visibility = View.VISIBLE
             rvHistory.visibility = View.GONE
         } else {
