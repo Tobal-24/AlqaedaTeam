@@ -10,7 +10,7 @@ import com.google.gson.reflect.TypeToken
 class AttendanceRepository(context: Context) {
 
     private val sharedPreferences: SharedPreferences =
-        context.getSharedPreferences("madericheck_prefs", Context.MODE_PRIVATE)
+        context.getSharedPreferences("cenamad_ops_prefs", Context.MODE_PRIVATE)
     private val gson = Gson()
 
     fun saveAttendanceRecord(record: AttendanceRecord) {
@@ -26,12 +26,21 @@ class AttendanceRepository(context: Context) {
         return gson.fromJson(json, type) ?: emptyList()
     }
 
+    // Diferenciador CENAMAD: Métricas de trazabilidad por eje estratégico
+    fun getRecordsCountByEje(): Map<String, Int> {
+        val records = getAttendanceRecords()
+        return AttendanceRecord.EJES_CENAMAD.associateWith { eje ->
+            records.count { it.lineaAccion.equals(eje, ignoreCase = true) }
+        }
+    }
+
     fun saveUser(user: User) {
         sharedPreferences.edit()
             .putString("registered_rut", user.rut)
             .putString("registered_pass", user.password)
             .putString("registered_name", user.fullName)
             .putString("registered_role", user.role)
+            .putString("registered_linea_principal", user.lineaPrincipal)
             .apply()
     }
 
@@ -39,10 +48,17 @@ class AttendanceRepository(context: Context) {
         val rut = sharedPreferences.getString("registered_rut", null)
         val pass = sharedPreferences.getString("registered_pass", null)
         val name = sharedPreferences.getString("registered_name", null)
-        val role = sharedPreferences.getString("registered_role", null) ?: "Operario"
+        val role = sharedPreferences.getString("registered_role", null) ?: "Investigador/a"
+        val lineaPrincipal = sharedPreferences.getString("registered_linea_principal", null) ?: "Investigación"
 
         return if (rut != null && pass != null && name != null) {
-            User(fullName = name, rut = rut, role = role, password = pass)
+            User(
+                fullName = name,
+                rut = rut,
+                role = role,
+                password = pass,
+                lineaPrincipal = lineaPrincipal
+            )
         } else null
     }
 
