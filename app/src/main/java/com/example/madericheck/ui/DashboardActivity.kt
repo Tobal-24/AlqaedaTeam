@@ -11,6 +11,10 @@ import com.google.android.material.button.MaterialButton
 class DashboardActivity : AppCompatActivity() {
 
     private lateinit var repository: AttendanceRepository
+    private lateinit var tvMetricInvestigacion: TextView
+    private lateinit var tvMetricTransferencia: TextView
+    private lateinit var tvMetricInnovacion: TextView
+    private lateinit var tvMetricVinculacion: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,16 +25,24 @@ class DashboardActivity : AppCompatActivity() {
         val tvWelcomeName = findViewById<TextView>(R.id.tvWelcomeName)
         val tvUserRole = findViewById<TextView>(R.id.tvUserRole)
         val tvUserRut = findViewById<TextView>(R.id.tvUserRut)
+
+        tvMetricInvestigacion = findViewById(R.id.tvMetricInvestigacion)
+        tvMetricTransferencia = findViewById(R.id.tvMetricTransferencia)
+        tvMetricInnovacion = findViewById(R.id.tvMetricInnovacion)
+        tvMetricVinculacion = findViewById(R.id.tvMetricVinculacion)
+
         val btnGoToAttendance = findViewById<MaterialButton>(R.id.btnGoToAttendance)
         val btnViewHistory = findViewById<MaterialButton>(R.id.btnViewHistory)
         val btnLogout = findViewById<MaterialButton>(R.id.btnLogout)
 
         val user = repository.getSavedUser()
         if (user != null) {
-            tvWelcomeName.text = "¡Bienvenido, ${user.fullName}!"
-            tvUserRole.text = "Cargo: ${user.role}"
-            tvUserRut.text = "RUT: ${user.rut}"
+            tvWelcomeName.text = "Hola, ${user.fullName}"
+            tvUserRole.text = "Rol: ${user.role} | Eje: ${user.lineaPrincipal}"
+            tvUserRut.text = "ID CENAMAD: ${user.rut}"
         }
+
+        updateCenamadMetrics()
 
         btnGoToAttendance.setOnClickListener {
             val intent = Intent(this, AttendanceActivity::class.java)
@@ -51,5 +63,18 @@ class DashboardActivity : AppCompatActivity() {
             overridePendingTransition(R.anim.fade_in, R.anim.slide_out_left)
             finish()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateCenamadMetrics()
+    }
+
+    private fun updateCenamadMetrics() {
+        val metrics = repository.getRecordsCountByEje()
+        tvMetricInvestigacion.text = (metrics["Investigación"] ?: 0).toString()
+        tvMetricTransferencia.text = (metrics["Transferencia Tecnológica"] ?: 0).toString()
+        tvMetricInnovacion.text = (metrics["Innovación"] ?: 0).toString()
+        tvMetricVinculacion.text = (metrics["Vinculación con el Medio"] ?: 0).toString()
     }
 }
