@@ -22,13 +22,14 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
         rut: String,
         role: String,
         pass: String,
-        confirmPass: String
+        confirmPass: String,
+        lineaPrincipal: String = "Investigación"
     ) {
         val errors = mutableMapOf<String, String>()
 
         if (fullName.isBlank()) errors["fullName"] = "Ingrese el nombre completo"
-        if (rut.isBlank()) errors["rut"] = "Ingrese el RUT o código de operario"
-        if (role.isBlank()) errors["role"] = "Ingrese el cargo u ocupación"
+        if (rut.isBlank()) errors["rut"] = "Ingrese el RUT o ID de colaborador CENAMAD"
+        if (role.isBlank()) errors["role"] = "Seleccione o ingrese el rol institucional"
         if (pass.length < 4) errors["password"] = "La contraseña debe tener al menos 4 caracteres"
         if (pass != confirmPass) errors["confirmPassword"] = "Las contraseñas no coinciden"
 
@@ -41,7 +42,8 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
             fullName = fullName.trim(),
             rut = rut.trim(),
             role = role.trim(),
-            password = pass
+            password = pass,
+            lineaPrincipal = lineaPrincipal.ifBlank { "Investigación" }
         )
 
         repository.saveUser(newUser)
