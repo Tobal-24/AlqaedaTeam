@@ -12,6 +12,8 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.animation.AnimationUtils
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,6 +21,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.madericheck.R
+import com.example.madericheck.model.AttendanceRecord
 import com.example.madericheck.viewmodel.AttendanceViewModel
 import com.example.madericheck.viewmodel.RemoteViewModel
 import com.google.android.material.button.MaterialButton
@@ -33,15 +36,19 @@ class AttendanceActivity : AppCompatActivity() {
     private val remoteViewModel: RemoteViewModel by viewModels()
     private lateinit var tvClock: TextView
     private lateinit var tvDate: TextView
+
     private var lastRut = ""
     private var lastType = ""
+    private var lastLineaAccion = "Investigación"
+    private var lastProyecto = ""
+    private var lastBitacora = ""
 
     private val cameraLauncher = registerForActivityResult(
         ActivityResultContracts.TakePicturePreview()
     ) { bitmap: Bitmap? ->
         if (bitmap != null) {
             triggerVibration(100)
-            Toast.makeText(this, "Credencial/QR escaneado con éxito", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Credencial institucional CENAMAD escaneada", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(this, "Lectura de cámara cancelada", Toast.LENGTH_SHORT).show()
         }
@@ -87,20 +94,42 @@ class AttendanceActivity : AppCompatActivity() {
         tvDate = findViewById(R.id.tvDate)
 
         val etEmployeeId = findViewById<TextInputEditText>(R.id.etEmployeeId)
+        val actvLineaAccion = findViewById<AutoCompleteTextView>(R.id.actvLineaAccion)
+        val etProyectoActividad = findViewById<TextInputEditText>(R.id.etProyectoActividad)
+        val etBitacoraNota = findViewById<TextInputEditText>(R.id.etBitacoraNota)
         val btnScanQr = findViewById<MaterialButton>(R.id.btnScanQr)
         val btnCheckIn = findViewById<MaterialButton>(R.id.btnCheckIn)
         val btnCheckOut = findViewById<MaterialButton>(R.id.btnCheckOut)
+
+        // Configurar selector con los 4 ejes estratégicos de CENAMAD
+        val ejesAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            AttendanceRecord.EJES_CENAMAD
+        )
+        actvLineaAccion.setAdapter(ejesAdapter)
+        actvLineaAccion.setText(AttendanceRecord.EJES_CENAMAD.first(), false)
 
         val pulseAnimation = AnimationUtils.loadAnimation(this, android.R.anim.fade_in)
 
         viewModel.message.observe(this) { successMsg ->
             triggerVibration(200)
             val currentTime = tvClock.text.toString()
-            val fullDateTime = "${tvDate.text}$currentTime"
-            remoteViewModel.sendAttendanceToXano(lastRut, fullDateTime, lastType)
-            showAttendanceNotification(lastType, currentTime)
+            val fullDateTime = "${tvDate.text} $currentTime"
+
+            remoteViewModel.sendAttendanceToXano(
+                rut = lastRut,
+                time = fullDateTime,
+                type = lastType,
+                lineaAccion = lastLineaAccion,
+                proyectoActividad = lastProyecto,
+                bitacoraNota = lastBitacora
+            )
+            showAttendanceNotification(lastType, currentTime, lastLineaAccion)
             Toast.makeText(this, successMsg, Toast.LENGTH_LONG).show()
+
             etEmployeeId.text?.clear()
+            etBitacoraNota.text?.clear()
             etEmployeeId.error = null
         }
 
@@ -113,14 +142,34 @@ class AttendanceActivity : AppCompatActivity() {
             it.startAnimation(pulseAnimation)
             lastRut = etEmployeeId.text.toString().trim()
             lastType = "ENTRADA"
-            viewModel.registerAttendance(lastRut, lastType)
+            lastLineaAccion = actvLineaAccion.text.toString().trim().ifBlank { "Investigación" }
+            lastProyecto = etProyectoActividad.text.toString().trim()
+            lastBitacora = etBitacoraNota.text.toString().trim()
+
+            viewModel.registerAttendance(
+                employeeId = lastRut,
+                type = lastType,
+                lineaAccion = lastLineaAccion,
+                proyectoActividad = lastProyecto,
+                bitacoraNota = lastBitacora
+            )
         }
 
         btnCheckOut.setOnClickListener {
             it.startAnimation(pulseAnimation)
             lastRut = etEmployeeId.text.toString().trim()
             lastType = "SALIDA"
-            viewModel.registerAttendance(lastRut, lastType)
+            lastLineaAccion = actvLineaAccion.text.toString().trim().ifBlank { "Investigación" }
+            lastProyecto = etProyectoActividad.text.toString().trim()
+            lastBitacora = etBitacoraNota.text.toString().trim()
+
+            viewModel.registerAttendance(
+                employeeId = lastRut,
+                type = lastType,
+                lineaAccion = lastLineaAccion,
+                proyectoActividad = lastProyecto,
+                bitacoraNota = lastBitacora
+            )
         }
 
         btnScanQr.setOnClickListener {
@@ -143,7 +192,7 @@ class AttendanceActivity : AppCompatActivity() {
         }
     }
 
-    private fun showAttendanceNotification(type: String, time: String) {
+    private fun showAttendanceNotification(type: String, time: String, lineaAccion: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(
                     this,
@@ -154,7 +203,7 @@ class AttendanceActivity : AppCompatActivity() {
             }
         }
         val helper = NotificationHelper(this)
-        helper.showNotification(type, time)
+        helper.showNotification(type, time, lineaAccion)
     }
 
     private fun triggerVibration(milliseconds: Long) {
