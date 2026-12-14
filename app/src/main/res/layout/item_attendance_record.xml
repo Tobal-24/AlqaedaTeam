@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="12dp"
     app:cardElevation="2dp">
 
@@ -12,20 +13,21 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:gravity="center_vertical">
+        android:gravity="top">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginEnd="10dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvRecordEmployeeId"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="RUT: 12345678-9"
-                android:textColor="@color/primary_wood"
+                android:text="Colaborador: 12345678-9"
+                android:textColor="@color/cenamad_green_dark"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -34,16 +36,46 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="22/10/2026 18:09:00"
-                android:textColor="@color/text_muted"
+                android:text="13/12/2026 23:20:00"
+                android:textColor="@color/cenamad_text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvRecordEje"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Eje: Investigación"
+                android:textColor="@color/cenamad_wood_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRecordProyecto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Proyecto: Laboratorio Central"
+                android:textColor="@color/cenamad_text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRecordBitacora"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Bitácora: Ensayo de resistencia estructural"
+                android:textColor="@color/cenamad_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvRecordType"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@color/check_in_green"
+            android:background="@color/cenamad_green_primary"
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
             android:text="ENTRADA"
