@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_main"
+    android:background="@color/cenamad_background"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -11,17 +11,17 @@
         android:layout_height="wrap_content"
         android:padding="20dp">
 
-        <!-- Tarjeta de Bienvenida -->
+        <!-- Tarjeta de Bienvenida Institucional -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardWelcome"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/primary_wood"
+            app:cardBackgroundColor="@color/cenamad_green_primary"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -30,10 +30,20 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.06"
+                    android:text="CENAMAD OPS"
+                    android:textColor="#C8E6C9"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/tvWelcomeName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="¡Bienvenido, Operario!"
+                    android:layout_marginTop="4dp"
+                    android:text="Hola, Investigador/a"
                     android:textColor="#FFFFFF"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -43,8 +53,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Cargo: Operario de Planta"
-                    android:textColor="#E2E8F0"
+                    android:text="Rol: Investigador/a | Eje: Investigación"
+                    android:textColor="#E8F5E9"
                     android:textSize="14sp" />
 
                 <TextView
@@ -52,60 +62,247 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="RUT: --"
-                    android:textColor="#CBD5E1"
+                    android:text="ID CENAMAD: --"
+                    android:textColor="#C8E6C9"
                     android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Botón 1: Registrar Asistencia (Debajo de la tarjeta) -->
+        <!-- Título Panel de Métricas por Eje -->
+        <TextView
+            android:id="@+id/tvMetricsHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Trazabilidad por Eje Estratégico"
+            android:textColor="@color/cenamad_green_dark"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardWelcome" />
+
+        <!-- Fila 1 de Métricas: Investigación + Transferencia Tecnológica -->
+        <LinearLayout
+            android:id="@+id/layoutMetricsRow1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvMetricsHeader">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMetricInvestigacion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/cenamad_green_primary"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="Investigación"
+                        android:textColor="@color/cenamad_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMetricTransferencia"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/cenamad_wood_accent"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="Transferencia Tec."
+                        android:textColor="@color/cenamad_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Fila 2 de Métricas: Innovación + Vinculación con el Medio -->
+        <LinearLayout
+            android:id="@+id/layoutMetricsRow2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutMetricsRow1">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMetricInnovacion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/cenamad_wood_accent"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="Innovación"
+                        android:textColor="@color/cenamad_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMetricVinculacion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/cenamad_green_primary"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="Vinculación Medio"
+                        android:textColor="@color/cenamad_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Botón 1: Registrar Trazabilidad / Asistencia -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGoToAttendance"
             android:layout_width="0dp"
             android:layout_height="64dp"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="@color/primary_wood"
-            android:text="REGISTRAR ASISTENCIA"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/cenamad_green_primary"
+            android:text="REGISTRAR TRAZABILIDAD"
+            android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
             app:cornerRadius="12dp"
             app:icon="@android:drawable/ic_menu_agenda"
             app:iconGravity="textStart"
-            app:layout_constraintTop_toBottomOf="@id/cardWelcome"
+            app:iconTint="#FFFFFF"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/layoutMetricsRow2" />
 
-        <!-- Botón 2: Ver Historial (Debajo de Registrar Asistencia) -->
+        <!-- Botón 2: Ver Historial por Eje -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnViewHistory"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:text="VER HISTORIAL DE ASISTENCIA"
-            android:textColor="@color/primary_wood"
-            app:strokeColor="@color/primary_wood"
-            app:strokeWidth="2dp"
+            android:layout_marginTop="14dp"
+            android:text="VER HISTORIAL CENAMAD"
+            android:textColor="@color/cenamad_green_primary"
             app:cornerRadius="12dp"
-            app:layout_constraintTop_toBottomOf="@id/btnGoToAttendance"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/btnGoToAttendance"
+            app:strokeColor="@color/cenamad_green_primary"
+            app:strokeWidth="2dp" />
 
-        <!-- Botón 3: Cerrar Sesión (Debajo de Ver Historial) -->
+        <!-- Botón 3: Cerrar Sesión -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="52dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:text="Cerrar Sesión"
-            android:textColor="@color/primary_wood"
-            app:strokeColor="@color/primary_wood"
-            app:strokeWidth="2dp"
+            android:textColor="@color/cenamad_wood_accent"
             app:cornerRadius="12dp"
-            app:layout_constraintTop_toBottomOf="@id/btnViewHistory"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/btnViewHistory"
+            app:strokeColor="@color/cenamad_wood_accent"
+            app:strokeWidth="2dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
